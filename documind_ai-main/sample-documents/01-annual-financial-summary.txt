@@ -1,0 +1,19 @@
+Company: Cedar Ridge Supplies (fictional)
+Report Type: Annual Financial Summary
+Report Period: FY2025
+Report Date: 2026-01-15
+Currency: USD
+
+Revenue: 1250000
+Cost of Goods Sold: 710000
+Operating Expenses: 365000
+Net Profit: 175000
+Cash Balance: 240000
+Outstanding Debt: 310000
+Accounts Receivable: 128000
+Inventory: 195000
+Employee Count: 48
+
+Notes:
+This fictional report is prepared for software testing only.
+The figures are management estimates and have not been independently audited.

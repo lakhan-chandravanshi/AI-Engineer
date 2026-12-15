@@ -1,0 +1,13 @@
+Company: Cedar Ridge Supplies (fictional)
+Document Type: Accounts Receivable Ledger Summary
+As Of Date: 2025-12-31
+Currency: USD
+
+Total Accounts Receivable: 118000
+Overdue Accounts Receivable: 22000
+Customer Accounts: 17
+
+Notes:
+This fictional ledger summary is prepared for software testing only.
+The ledger total may differ from the annual financial summary because of
+cut-off timing, adjustments, or classification.

@@ -1,0 +1,14 @@
+Company: Cedar Ridge Supplies (fictional)
+Document Type: Bank Position Summary
+Statement Date: 2025-12-31
+Currency: USD
+
+Closing Cash Balance: 225000
+Outstanding Business Loan Balance: 310000
+Monthly Loan Payment: 8500
+Account Holder: Cedar Ridge Supplies
+
+Notes:
+This fictional summary is prepared for software testing only.
+The closing cash balance is a point-in-time bank balance and may differ from
+the management report's cash balance due to timing or classification.

@@ -1,0 +1,16 @@
+Company: Cedar Ridge Supplies (fictional)
+Document Type: Business Loan Application
+Application Date: 2026-01-20
+Currency: USD
+
+Requested Loan Amount: 150000
+Reported Annual Revenue: 1300000
+Reported Net Profit: 175000
+Reported Cash Balance: 240000
+Reported Outstanding Debt: 280000
+Employee Count: 48
+Business Address: 125 Market Street, Portland, OR
+
+Notes:
+This fictional application is prepared for software testing only.
+The applicant-provided figures have not been independently verified.

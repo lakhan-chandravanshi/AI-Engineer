@@ -1,0 +1,90 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ExtractionStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+enum AnalysisStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+model User {
+  id           String        @id @default(uuid()) @db.Uuid
+  name         String        @db.VarChar(100)
+  email        String        @unique @db.VarChar(254)
+  passwordHash String        @db.Text
+  createdAt    DateTime      @default(now()) @db.Timestamptz(6)
+  updatedAt    DateTime      @updatedAt @db.Timestamptz(6)
+  sessions     AuthSession[]
+  documents    Document[]
+  analyses     Analysis[]
+}
+
+model AuthSession {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid
+  tokenHash String    @unique @db.Char(64)
+  createdAt DateTime  @default(now()) @db.Timestamptz(6)
+  expiresAt DateTime  @db.Timestamptz(6)
+  revokedAt DateTime? @db.Timestamptz(6)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([userId, expiresAt])
+}
+
+model Document {
+  id               String             @id @default(uuid()) @db.Uuid
+  userId           String             @db.Uuid
+  originalName     String
+  storedName       String
+  mimeType         String
+  fileSize         Int
+  extractedText    String?            @db.Text
+  extractionStatus ExtractionStatus   @default(PENDING)
+  createdAt        DateTime           @default(now()) @db.Timestamptz(6)
+  user             User               @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  analyses         AnalysisDocument[]
+
+  @@index([userId, createdAt])
+  @@index([extractionStatus, createdAt])
+}
+
+model Analysis {
+  id          String             @id @default(uuid()) @db.Uuid
+  userId      String             @db.Uuid
+  instruction String             @db.Text
+  status      AnalysisStatus     @default(PENDING)
+  summary     String?            @db.Text
+  result      Json               @default("{}") @db.JsonB
+  createdAt   DateTime           @default(now()) @db.Timestamptz(6)
+  updatedAt   DateTime           @updatedAt @db.Timestamptz(6)
+  user        User               @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  documents   AnalysisDocument[]
+
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+}
+
+model AnalysisDocument {
+  id         String   @id @default(uuid()) @db.Uuid
+  analysisId String   @db.Uuid
+  documentId String   @db.Uuid
+  analysis   Analysis @relation(fields: [analysisId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([analysisId, documentId])
+  @@index([documentId])
+}
